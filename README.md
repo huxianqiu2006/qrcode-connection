@@ -1,5 +1,5 @@
+<<<<<<< HEAD
 ThinkPHP 6.0
-===============
 
 > 运行环境要求PHP7.1+。
 
@@ -50,3 +50,6 @@ All rights reserved。
 ThinkPHP® 商标和著作权所有者为上海顶想信息科技有限公司。
 
 更多细节参阅 [LICENSE.txt](LICENSE.txt)
+# qrcode-connection
+qrcode-connection
+>>>>>>> 3f4306363605ce913131fa0824c29658c53abf07
