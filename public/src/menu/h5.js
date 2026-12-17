@@ -1,0 +1,359 @@
+const menus=[
+{
+       'name':'首页',
+       'index':'0',
+       'fullpath':'/index',
+       'path':'index',
+       'icon':'index'
+},
+{
+       'name':'商户管理',
+       'index':'1',
+       'fullpath':'/merchant',
+       'path':'merchant',
+       'icon':'merchant',
+       'sonmenus':[
+           {'name':'商户','fullpath':'/merchant/main','path':'main','index':'1-0'},
+           {'name':'门店','fullpath':'/merchant/shop','path':'main','index':'1-1'},
+           {'name':'管理员','fullpath':'/merchant/user','path':'main','index':'1-2'},
+           {'name':'收入','fullpath':'/merchant/verifincome','path':'verifincome','index':'1-3'},
+           {'name':'提现','fullpath':'/merchant/cashout','path':'cashout','index':'1-4'},
+           {'name':'申请入驻记录','fullpath':'/merchant/apply','path':'check','index':'1-5'},
+           {'name':'商家分类','fullpath':'/merchant/cate','path':'cate','index':'1-6'},
+           {'name':'商圈管理','fullpath':'/merchant/shangquan','path':'shangquan','index':'1-7'},
+           {'name':'商品分类','fullpath':'/merchant/goodscate','path':'cate','index':'1-8'},
+           {'name':'基础设置','fullpath':'/merchant/setting','path':'index','index':'1-9'},
+           {'name':'模版消息','fullpath':'/merchant/tmplmsgids__h5','path':'tmplmsgids','index':'1-10'},
+           {'name':'配送管理','fullpath':'/merchant/delivery','path':'delivery','index':'1-11','sonmenus':[
+                {'name':'快递设置','fullpath':'/merchant/delivery/shipsetting','path':'shipsetting','index':'1-11-1'},
+                {'name':'快递运费模版','fullpath':'/merchant/delivery/shipfeetemplate','path':'shipfeetemplate','index':'1-11-2'},
+                {'name':'快递模版消息','fullpath':'/merchant/delivery/shiptmplmsgids__h5','path':'shiptmplmsgids__h5','index':'1-11-3'},
+                {'name':'同城配送设置','fullpath':'/merchant/delivery/deliverysetting','path':'deliverysetting','index':'1-11-4'},
+                {'name':'同城配送模版消息','fullpath':'/merchant/delivery/deliverytmplmsgids__h5','path':'deliverytmplmsgids__h5','index':'1-11-5'},
+           ]},
+       ]
+},
+{   'index':'2',
+        'name':'商品管理',
+        'fullpath':'/goods',
+        'path':'goods',
+        'icon':'goods',
+        'sonmenus':[
+            {'name':'商品','fullpath':'/goods/main','path':'main','index':'2-0'},
+            {'name':'专题','fullpath':'/goods/special','path':'special','index':'2-1'},
+            {'name':'设置','fullpath':'/groupgoods/setting','path':'setting','index':'2-2','sonmenus':
+              [
+                {'name':'基础设置','fullpath':'/goods/setting/main','path':'poster','index':'2-2-0'},
+                {'name':'默认核销说明','fullpath':'/goods/setting/verifillustrate','path':'verifillustrate','index':'2-2-1'},
+                {'name':'默认价格说明','fullpath':'/goods/setting/priceillustrate','path':'priceillustrate','index':'2-2-2'},
+                {'name':'默认购买须知','fullpath':'/goods/setting/gmxz','path':'gmxz','index':'2-2-3'}
+              ]}
+        ]
+    },
+    {   'index':'3',
+        'name':'订单管理',
+        'fullpath':'/order',
+        'path':'order',
+        'icon':'order',
+        'sonmenus':[
+            {'name':'商品订单','fullpath':'/order/main','path':'main','index':'3-0'},
+            {'name':'售后订单','fullpath':'/order/service','path':'service','index':'3-1'},
+            {'name':'过期订单','fullpath':'/order/expire','path':'expire','index':'3-2'},
+            {'name':'核销记录','fullpath':'/order/verif','path':'refund','index':'3-4'},
+            {'name':'评价','fullpath':'/order/comment','path':'comment','index':'3-5'},
+            {'name':'拼团订单','fullpath':'/order/groupgoods','path':'groupgoods','index':'3-6'},
+            {'name':'拼团售后订单','fullpath':'/order/groupgoods/service','path':'service','index':'3-7'},
+            {'name':'拼团过期订单','fullpath':'/order/groupgoods/expire','path':'expire','index':'3-8'},
+            {'name':'拼团核销记录','fullpath':'/order/groupgoods/verif','path':'refund','index':'3-9'},
+            {'name':'会员卡订单','fullpath':'/order/card','path':'card','index':'3-10'},
+            {'name':'票务订单','fullpath':'/order/ticketorder','path':'card','index':'3-10'},
+            {'name':'订单设置','fullpath':'/order/setting','path':'setting','index':'3-11'},
+            {'name':'模版消息设置','fullpath':'/order/tmplmsgids__h5','path':'tmplmsgids__h5','index':'3-11'},
+        ]
+    },
+    {   'index':'4',
+        'name':'拼团商品',
+        'fullpath':'/groupgoods',
+        'path':'groupgoods',
+        'icon':'groupgoods',
+        'sonmenus':[
+            {'name':'活动','fullpath':'/groupgoods/main','path':'main','index':'4-0'},
+            {'name':'设置','fullpath':'/groupgoods/setting','path':'setting','index':'4-1','sonmenus':
+                [
+                    {'name':'基础设置','fullpath':'/groupgoods/setting/main','path':'poster','index':'4-1-0'},
+                    {'name':'模版消息','fullpath':'/groupgoods/setting/tmplmsgids__h5','path':'tmplmsgids__h5','index':'4-1-1'},
+                    {'name':'默认核销说明','fullpath':'/groupgoods/setting/verifillustrate','path':'verifillustrate','index':'4-1-2'},
+                    {'name':'默认价格说明','fullpath':'/groupgoods/setting/priceillustrate','path':'priceillustrate','index':'4-1-3'},
+            ]},
+        ]
+    },
+    {   'index':'5',
+        'name':'抽奖活动',
+        'fullpath':'/lottery',
+        'path':'lottery',
+        'icon':'lottery',
+        'sonmenus':[
+            {'name':'活动','fullpath':'/lottery/main','path':'main','index':'5-0'},
+            {'name':'参与用户','fullpath':'/lottery/joinmember','path':'main','index':'5-1'},
+            {'name':'抽奖码','fullpath':'/lottery/code','path':'main','index':'5-2'},
+            {'name':'中奖记录','fullpath':'/lottery/awarded','path':'card','index':'5-3'},
+            {'name':'设置','fullpath':'/lottery/setting','path':'order','index':'5-4','sonmenus':
+                [
+                    {'name':'基础设置','fullpath':'/lottery/setting/main','path':'poster','index':'5-4-0'},
+                    {'name':'模版消息','fullpath':'/lottery/setting/tmplmsgids__h5','path':'tmplmsgids__h5','index':'5-4-1'},
+                    {'name':'默认核销说明','fullpath':'/lottery/setting/verifillustrate','path':'verifillustrate','index':'5-4-2'},
+                ]
+            }
+        ]
+    },{ 'index':'6',
+        'name':'会员卡',
+        'fullpath':'/card',
+        'path':'card',
+        'icon':'card',
+        'sonmenus':[
+            {'name':'会员卡','fullpath':'/card/main','path':'main','index':'6-0'},
+            {'name':'设置','fullpath':'/card/setting','path':'order','index':'6-1','sonmenus':
+                [
+                    {'name':'基础设置','fullpath':'/card/setting/main','path':'main','index':'6-1-0'},
+                    {'name':'模版消息','fullpath':'/card/setting/tmplmsgids__h5','path':'tmplmsgids__h5','index':'6-1-1'},
+                ]}
+        ]
+    },{ 'index':'7',
+        'name':'红包管理',
+        'fullpath':'/redpack',
+        'path':'redpack',
+        'icon':'redpack',
+        'sonmenus':[
+            {'name':'红包','fullpath':'/redpack','path':'main','index':'7-0'},
+            {'name':'红包活动','fullpath':'/redpack/activity','path':'grant','index':'7-1'},
+            {'name':'红包发放','fullpath':'/redpack/grant','path':'grant','index':'7-2'},
+        ]
+
+    },{ 'index':'8',
+        'name':'分销管理',
+        'fullpath':'/commision',
+        'path':'commision',
+        'icon':'commision',
+        'sonmenus':[
+            {'name':'分销员','fullpath':'/commision/main','path':'main','index':'8-0'},
+            {'name':'有分销关系的人','fullpath':'/commision/hasrelation','path':'order','index':'8-1'},
+            {'name':'审核分销员','fullpath':'/commision/checkapply','path':'order','index':'8-1'},
+            {'name':'商品订单','fullpath':'/commision/order/goods','path':'main','index':'8-2'},
+            {'name':'拼团订单','fullpath':'/commision/order/groupgoods','path':'tplmsg','index':'8-3'},
+            {'name':'会员卡订单','fullpath':'/commision/order/card','path':'tplmsg','index':'8-4'},
+            {'name':'佣金提现','fullpath':'/commision/cashout','path':'order','index':'8-5'},/*
+            {'name':'页面装修','fullpath':'/commision/page/welcome','path':'order','index':'8-6','sonmenus':
+                [
+                    {'name':'欢迎页','fullpath':'/commision/page/welcome','path':'welcome','index':'8-6-0'},
+                    {'name':'邀请好友','fullpath':'/commision/page/invitefriend','path':'invitefriend','index':'8-6-1'},
+                ]},*/
+            {'name':'设置','fullpath':'/commision/setting','path':'order','index':'8-7-0','sonmenus':
+                [
+                    {'name':'基础设置','fullpath':'/commision/setting/main','path':'main','index':'8-7-1'},
+                    {'name':'默认佣金比率','fullpath':'/commision/setting/defaultcommisioncostrate','path':'defaultcommisioncostrate','index':'8-7-2'},
+                    {'name':'邀请好友','fullpath':'/commision/setting/share','path':'share','index':'8-7-3'},
+                    {'name':'推广说明','fullpath':'/commision/setting/commisionillustrate','path':'commisionillustrate','index':'8-7-4'},
+                    {'name':'海报','fullpath':'/commision/setting/poster','path':'poster','index':'8-7-5'},
+                    {'name':'模版消息','fullpath':'/commision/setting/tmplmsgids__h5','path':'tmplmsgids__h5','index':'8-7-6'},
+            ]
+            }
+        ]
+    },{ 'index':'9',
+        'name':'用户管理',
+        'fullpath':'/member',
+        'path':'member',
+        'icon':'member',
+        'sonmenus':[
+            {'name':'会员','fullpath':'/member/main','path':'main','index':'9-0'},
+            /*{'name':'余额充值','fullpath':'/member/credit2goods','path':'credit2goods','index':'9-1','sonmenus':
+                [
+                    {'name':'充值商品','fullpath':'/member/credit2goods/main','path':'main','index':'9-1-0'},
+                    {'name':'订单','fullpath':'/member/credit2goods/order','path':'order','index':'9-1-1'},
+                ]}*/
+        ]
+    },
+    {   'index':'10',
+        'name':'页面管理',
+        'fullpath':'/page',
+        'path':'page',
+        'icon':'page',
+        'sonmenus':[
+            {'name':'查看页面','fullpath':'/page/main','path':'main','index':'10-0'},
+            {'name':'首页装修','fullpath':'/page/diyindex','path':'diyindex','index':'10-1'},
+            {'name':'首页底部菜单','fullpath':'/page/footer','path':'footer','index':'10-2'},
+            {'name':'个人中心菜单','fullpath':'/page/mc','path':'footer','index':'10-3'},
+        ]
+    },{ 'index':'11',
+        'name':'本地分销',
+        'fullpath':'/vendor',
+        'path':'vendor',
+        'icon':'vendor',
+        'sonmenus':[
+             {'name':'饿了么分销','fullpath':'/vendor/elm','path':'elm','index':'11-1-0'},
+             {'name':'美团分销','fullpath':'/vendor/mt','path':'mt','index':'11-1-1'}
+        ]
+    },{ 'index':'12',
+        'name':'商城设置',
+        'fullpath':'/setting',
+        'path':'setting',
+        'icon':'setting',
+        'sonmenus':[
+            {'name':'基础设置','fullpath':'/setting/main','path':'main','index':'12-0'},
+            {'name':'默认分享','fullpath':'/setting/share','path':'share','index':'12-1'},
+            {'name':'微信支付','fullpath':'/setting/pay','path':'pay','index':'12-2'},
+            {'name':'各类密钥设置','fullpath':'/setting/api','path':'api','index':'12-3'},
+            {'name':'小程序版权','fullpath':'/setting/copyright','path':'copyright','index':'12-4'},
+            {'name':'管理后台版权','fullpath':'/setting/platformcopyright','path':'platformcopyright','index':'12-5','permission':'0'},
+            {'name':'平台服务协议','fullpath':'/setting/platformagreement','path':'platformagreement','index':'12-6','permission':'0'},
+            {'name':'公告','fullpath':'/setting/announce','path':'announce','index':'12-7'},
+            {'name':'运营群设置','fullpath':'/setting/group/main','path':'group','index':'12-8'},
+            {'name':'客服设置','fullpath':'/setting/customerservice','path':'group','index':'12-9'},
+            {'name':'海报设置','fullpath':'/setting/poster','path':'poster','index':'12-10','sonmenus':[
+                    {'name':'设置','fullpath':'/setting/poster/main','path':'main','index':'12-10-0'},
+                    {'name':'样式一设置','fullpath':'/setting/poster/style1','path':'main','index':'12-10-1'},
+                    {'name':'样式二设置','fullpath':'/setting/poster/style2','path':'rule','index':'12-10-2'},
+            ]},
+            {'name':'下单短信','fullpath':'/setting/sms','path':'sms','index':'12-11','sonmenus':[
+                    {'name':'发送参数设置','fullpath':'/setting/sms/setting','path':'main','index':'12-11-0'},
+                    {'name':'短信模版设置','fullpath':'/setting/sms/template/main','path':'rule','index':'12-11-1'},
+                    {'name':'短信签名设置','fullpath':'/setting/sms/sign','path':'rule','index':'12-11-2'},
+            ]},
+            {'name':'回复规则','fullpath':'/setting/rule','path':'rule','index':'12-12'}
+        ]
+    },{ 'index':'13',
+        'name':'运营数据',
+        'fullpath':'/data',
+        'path':'data',
+        'icon':'data',
+        'sonmenus':[
+            {'name':'商品排行','fullpath':'/data/goodsranking','path':'main','index':'13-0'},
+            {'name':'会员消费排行','fullpath':'/data/memberconsumeranking','path':'main','index':'13-1'}
+        ]
+    },{ 'index':'14',
+        'name':'应用管理',
+        'fullpath':'/plugin',
+        'path':'plugin',
+        'icon':'plugin',
+        'plugins':['sign','creditmall','kf','ticket','reply','mchcollection','forwardredpack','live'],
+        'sonmenus':[
+            {'name':'应用管理','fullpath':'/plugin/main','path':'main','index':'14-0'}
+        ]
+    },
+    {   'index':'15',
+        'name':'积分签到',
+        'fullpath':'/sign',
+        'path':'sign',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'日常签到记录','fullpath':'/sign','path':'main','index':'15-0'},
+            {'name':'连续签到记录','fullpath':'/sign/continuesignlog','path':'continuesignlog','index':'15-1'},
+            {'name':'设置','fullpath':'/sign/setting','path':'setting','index':'15-2'},
+        ]
+    },
+    {   'index':'16',
+        'name':'积分商城',
+        'fullpath':'/creditmall',
+        'path':'creditmall',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'商品管理','fullpath':'/creditmall/main','path':'main','index':'16-0'},
+            {'name':'兑换记录','fullpath':'/creditmall/order','path':'order','index':'16-1'},
+        ]
+    },
+    {   'index':'17',
+        'name':'客服接待',
+        'fullpath':'/kf',
+        'path':'kf',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'客服管理','fullpath':'/kf/','path':'main','index':'17-0'},
+            {'name':'对话管理','fullpath':'/kf/dialog','path':'dialog','index':'17-1'},
+            {'name':'添加规则','fullpath':'/kf/rule','path':'rule','index':'17-2'},
+            {'name':'绑定客服','fullpath':'/kf/bind','path':'rule','index':'17-3'},
+            {'name':'模版消息','fullpath':'/kf/tmplmsgids__h5','path':'tmplmsgids__h5','index':'17-4'},
+        ]
+    },
+    {   'index':'18',
+        'name':'三方票务',
+        'fullpath':'/ticket',
+        'path':'ticket',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'平台管理','fullpath':'/ticket','path':'main','index':'18-0'},
+            {'name':'产品管理','fullpath':'/ticket/ticket','path':'ticket','index':'18-1'},
+        ]
+    },
+    {   'index':'19',
+        'name':'公众号回复小程序',
+        'fullpath':'/reply',
+        'path':'reply',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'设置规则','fullpath':'/reply','path':'main','index':'19-0'},
+        ]
+    },
+    {   'index':'20',
+        'name':'商家买单独立收款',
+        'fullpath':'/mchcollection',
+        'path':'mchcollection',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'商户管理','fullpath':'/mchcollection','path':'main','index':'20-0'},
+            {'name':'订单管理','fullpath':'/mchcollection/order','path':'main','index':'20-1','sonmenus':[
+                    {'name':'订单管理','fullpath':'/mchcollection/order','path':'setting','index':'20-1-0'},
+                    {'name':'售后订单','fullpath':'/mchcollection/order','path':'account','index':'20-1-1'},
+                    {'name':'过期订单','fullpath':'/mchcollection/order','path':'citycode','index':'20-1-2'},
+            ]},
+            {'name':'买单订单','fullpath':'/mchcollection/entityorder','path':'entityorder','index':'20-2'},
+            {'name':'微信支付卡券核销','fullpath':'/mchcollection/wxpaycouponverif','path':'wxpaycouponverif','index':'20-3'},
+            {'name':'设置','fullpath':'/mchcollection/setting','path':'main','index':'20-4','sonmenus':[
+                    {'name':'微信收款','fullpath':'/mchcollection/setting/main','path':'main','index':'20-4-0'},
+                    {'name':'买单成功模版消息设置','fullpath':'/mchcollection/setting/paysuccesstplmsgid','path':'account','index':'20-4-1'},
+                    {'name':'回调地址','fullpath':'/mchcollection/setting/notifyurl','path':'citycode','index':'20-4-2'},
+            ]}
+        ]
+    },
+    {   'index':'21',
+        'name':'下单分享裂变红包',
+        'fullpath':'/forwardredpack',
+        'path':'forwardredpack',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'设置','fullpath':'/forwardredpack','path':'main','index':'21-0'},
+            {'name':'用户订单','fullpath':'/forwardredpack/rules','path':'main','index':'21-1'},
+            {'name':'红包领取记录','fullpath':'/forwardredpack/gets','path':'get','index':'21-2'},
+        ]
+    },
+    {   'index':'22',
+        'name':'直播',
+        'fullpath':'/live',
+        'path':'live',
+        'icon':'plugin',
+        'isplugin':true ,
+        'sonmenus':[
+            {'name':'直播间','fullpath':'/live','path':'main','index':'22-0'},
+            {'name':'商品','fullpath':'/live/goods','path':'goods','index':'22-1'}
+        ]
+    },
+    {   'index':'23',
+        'name':'管理员',
+        'fullpath':'/user',
+        'path':'user',
+        'icon':'manager',
+        'sonmenus':[
+            {'name':'管理员','fullpath':'/user','path':'main','index':'23-0'},
+            {'name':'设置','fullpath':'','path':'','index':'23-1','sonmenus':[
+            {'name':'服务号模版消息','fullpath':'/user/setting/tmplmsgids','path':'tmplmsgids__h5','index':'23-1-0'}
+            ]},
+        ]
+    }
+]
+
+module.exports=menus
