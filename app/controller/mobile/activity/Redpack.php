@@ -11,6 +11,7 @@ use think\facade\Session;
 use think\facade\View;
 use think\Template;
 use app\model\Scan as Scan;
+use app\model\Award;
 use PhpAmqpLib\Connection\AMQPStreamConnection;
 use PhpAmqpLib\Message\AMQPMessage;
 use PhpAmqpLib\Exchange\AMQPExchangeType;
@@ -20,7 +21,9 @@ class Redpack extends BaseController
     public function index(){
         $scan=Scan::where('id',Request::param('sid'))->find();
         $activity=Activity::where('id',$scan['act_id'])->find();
-        $assign_data=compact('scan','activity');
+        $awards=Award::where('act_id',$scan['act_id'])->select()->toArray();
+        $redpack=Lottery::save_award($awards);
+        $assign_data=compact('scan','activity','redpack');
         return View::fetch('mobile/activity/redpack/index',$assign_data);
     }
 
